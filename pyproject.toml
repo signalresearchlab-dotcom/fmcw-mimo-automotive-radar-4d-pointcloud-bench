@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "fmcw-mimo-radar-bench"
+version = "1.1.0"
+description = "77 GHz FMCW MIMO Automotive 4D Imaging Radar & OS-CFAR Point-Cloud CLI"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+[project.scripts]
+fmcw-radar = "fmcw_radar.main:main"
