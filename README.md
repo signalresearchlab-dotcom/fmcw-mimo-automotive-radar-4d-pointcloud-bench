@@ -75,3 +75,11 @@ python3 -m fmcw_radar benchmark --snrs 10,14,18,22
 - **Benchmark Report:** `reports/fmcw_benchmark_report.json`
 - **Integrity Verification:** `sha256sum -c SHA256SUMS`
 - **Verification Status:** `8/8 pytest` passing (`hardware_status: NOT_EXECUTED`).
+
+---
+
+## Author & License
+
+- **Author:** Shahnawaz Khurram — Principal RF & DSP Engineer
+- **Organization:** [Signal Research Lab](https://github.io)
+- **License:** MIT License (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)

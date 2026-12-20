@@ -1,4 +1,6 @@
 {
+  "author": "Shahnawaz Khurram",
+  "organization": "Signal Research Lab",
   "repo": "fmcw-mimo-automotive-radar-4d-pointcloud-bench",
   "band_ghz": 77.0,
   "cube_shape": [
