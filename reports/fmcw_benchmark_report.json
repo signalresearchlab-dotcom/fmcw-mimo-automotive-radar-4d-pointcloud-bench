@@ -1,0 +1,39 @@
+{
+  "repo": "fmcw-mimo-automotive-radar-4d-pointcloud-bench",
+  "band_ghz": 77.0,
+  "cube_shape": [
+    8,
+    64,
+    256
+  ],
+  "dtype": "complex64",
+  "range_res_m": 0.39,
+  "vel_res_mps": 0.76,
+  "num_detections": 3,
+  "detections": [
+    {
+      "range_m": 18.35,
+      "velocity_mps": -12.17,
+      "azimuth_deg": -18.0,
+      "x_m": -5.67,
+      "y_m": 17.45,
+      "snr_db": 48.9
+    },
+    {
+      "range_m": 32.01,
+      "velocity_mps": 0.0,
+      "azimuth_deg": 4.0,
+      "x_m": 2.23,
+      "y_m": 31.93,
+      "snr_db": 51.8
+    },
+    {
+      "range_m": 44.5,
+      "velocity_mps": 14.45,
+      "azimuth_deg": 22.0,
+      "x_m": 16.67,
+      "y_m": 41.26,
+      "snr_db": 49.6
+    }
+  ]
+}
