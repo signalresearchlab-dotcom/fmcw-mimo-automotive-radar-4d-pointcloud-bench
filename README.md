@@ -4,10 +4,10 @@ Industrial **77 GHz FMCW MIMO Automotive 4D Imaging Radar** DSP engine and inter
 
 ## Diagnostic Visualizations
 
-![Range-Doppler CFAR Heatmap](https://https://githubusercontent.com/signalresearchlab-dotcom/fmcw-mimo-automotive-radar-4d-pointcloud-bench/main/plots/01_range_doppler_cfar_heatmap.png)
-![Azimuth Angle Spectrum](https://https://githubusercontent.com/signalresearchlab-dotcom/fmcw-mimo-automotive-radar-4d-pointcloud-bench/main/plots/02_azimuth_angle_spectrum.png)
-![4D Cartesian Point Cloud BEV](https://https://githubusercontent.com/signalresearchlab-dotcom/fmcw-mimo-automotive-radar-4d-pointcloud-bench/main/plots/03_4d_cartesian_pointcloud_bev.png)
-![Beat Spectrum and SNR Profile](https://https://githubusercontent.com/signalresearchlab-dotcom/fmcw-mimo-automotive-radar-4d-pointcloud-bench/main/plots/04_beat_spectrum_and_snr_profile.png)
+![Range-Doppler CFAR Heatmap](plots/01_range_doppler_cfar_heatmap.png)
+![Azimuth Angle Spectrum](plots/02_azimuth_angle_spectrum.png)
+![4D Cartesian Point Cloud BEV](plots/03_4d_cartesian_pointcloud_bev.png)
+![Beat Spectrum and SNR Profile](plots/04_beat_spectrum_and_snr_profile.png)
 
 ## Installation & Quickstart
 
