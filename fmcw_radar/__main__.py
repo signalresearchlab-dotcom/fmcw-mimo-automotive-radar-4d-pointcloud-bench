@@ -112,8 +112,8 @@ out = {
 "detections": res["detections"],
 }
 if args.json_out:
-args.json_out.parent.mkdir(parents=True, exist_ok=True)
-args.json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")
+            args.json_out.parent.mkdir(parents=True, exist_ok=True)
+            args.json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")
 print(json.dumps(out, indent=2))
 return 0
 if args.cmd == "benchmark":
