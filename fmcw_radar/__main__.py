@@ -88,8 +88,7 @@ def main(argv: list[str] | None = None) -> int:
         raw = np.fromfile(args.input, dtype=np.complex64)
         expected = dims[0] * dims[1] * dims[2]
         if raw.size != expected:
-
-raise ValueError(f"Sample count mismatch: file has {raw.size} samples, expected {expected} for shape {dims}")
+            raise ValueError(f"Sample count mismatch: file has {raw.size} samples, expected {expected} for shape {dims}")
 cube = raw.reshape(dims).astype(np.complex128)
 meta = {
 "cube": cube,
