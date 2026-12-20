@@ -117,7 +117,7 @@ if args.json_out:
 print(json.dumps(out, indent=2))
 return 0
 if args.cmd == "benchmark":
-snrs = [float(x.strip()) for x in args.snrs.split(",") if x.strip()]
+        snrs = [float(x.strip()) for x in args.snrs.split(",") if x.strip()]
 rows = []
 for s in snrs:
 meta = synthesize_fmcw_mimo_cube(snr_db=s)
