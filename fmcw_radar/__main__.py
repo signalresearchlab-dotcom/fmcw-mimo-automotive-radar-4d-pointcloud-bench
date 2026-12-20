@@ -120,18 +120,18 @@ if args.cmd == "benchmark":
         snrs = [float(x.strip()) for x in args.snrs.split(",") if x.strip()]
 rows = []
 for s in snrs:
-meta = synthesize_fmcw_mimo_cube(snr_db=s)
-t0 = time.perf_counter()
-res = process_range_doppler_cfar_4d(meta)
-dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-rows.append({
-"snr_db": s,
-"detected_targets": len(res["detections"]),
-"expected_targets": 3,
-"latency_ms": dt_ms,
-})
-print(json.dumps({"command": "benchmark", "results": rows}, indent=2))
-return 0
+            meta = synthesize_fmcw_mimo_cube(snr_db=s)
+            t0 = time.perf_counter()
+            res = process_range_doppler_cfar_4d(meta)
+            dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            rows.append({
+                "snr_db": s,
+                "detected_targets": len(res["detections"]),
+                "expected_targets": 3,
+                "latency_ms": dt_ms,
+            })
+        print(json.dumps({"command": "benchmark", "results": rows}, indent=2))
+        return 0
 ap.print_help()
 return 0
 if name == "main":
