@@ -25,14 +25,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sy = sub.add_parser("synth", help="Synthesize custom multi-target .cf32 FMCW MIMO radar cube")
     p_sy.add_argument("--targets", type=str, default="18.5,-12.0,-18.0,1.15;32.0,0.0,4.0,1.35;44.5,14.5,22.0,0.95",
-                      help="Semicolon-separated 'range_m,vel_mps,az_deg[,amp]' list")
+                      help="Semicolon-separated range_m,vel_mps,az_deg[,amp] list")
     p_sy.add_argument("--snr", type=float, default=18.0, help="Channel SNR (dB)")
     p_sy.add_argument("--seed", type=int, default=2026, help="PRNG seed")
     p_sy.add_argument("--out", type=Path, required=True, help="Output .cf32 complex64 file path")
 
     p_an = sub.add_parser("analyze", help="Run 2D Range-Doppler + OS-CFAR + DoA on any .cf32 radar cube")
     p_an.add_argument("--input", type=Path, required=True, help="Input complex64 (.cf32) radar cube file")
-    p_an.add_argument("--shape", type=str, default="8,64,256", help="Cube shape 'n_rx,n_chirps,n_samples'")
+    p_an.add_argument("--shape", type=str, default="8,64,256", help="Cube shape n_rx,n_chirps,n_samples")
     p_an.add_argument("--fs", type=float, default=20_000_000.0, help="ADC fast-time sampling rate (Hz)")
     p_an.add_argument("--slope", type=float, default=30e12, help="Chirp frequency slope (Hz/s)")
     p_an.add_argument("--t-chirp", type=float, default=40e-6, help="Chirp repetition interval PRI (s)")
@@ -89,37 +89,38 @@ def main(argv: list[str] | None = None) -> int:
         expected = dims[0] * dims[1] * dims[2]
         if raw.size != expected:
             raise ValueError(f"Sample count mismatch: file has {raw.size} samples, expected {expected} for shape {dims}")
-cube = raw.reshape(dims).astype(np.complex128)
-meta = {
-"cube": cube,
-"fc": 77_000_000_000.0,
-"slope": args.slope,
-"fs": args.fs,
-"t_chirp": args.t_chirp,
-"range_res_m": round((C_MPS * args.fs) / (2.0 * args.slope * dims[2]), 3),
-"vel_res_mps": round((C_MPS / 77_000_000_000.0) / (2.0 * dims[1] * args.t_chirp), 3),
-}
-t0 = time.perf_counter()
-res = process_range_doppler_cfar_4d(meta, cfar_mult=args.cfar_mult)
-dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-out = {
-"command": "analyze",
-"input_file": str(args.input),
-"input_sha256": sha256_file(args.input),
-"cube_shape": list(dims),
-"processing_time_ms": dt_ms,
-"num_detections": len(res["detections"]),
-"detections": res["detections"],
-}
-if args.json_out:
+        cube = raw.reshape(dims).astype(np.complex128)
+        meta = {
+            "cube": cube,
+            "fc": 77_000_000_000.0,
+            "slope": args.slope,
+            "fs": args.fs,
+            "t_chirp": args.t_chirp,
+            "range_res_m": round((C_MPS * args.fs) / (2.0 * args.slope * dims[2]), 3),
+            "vel_res_mps": round((C_MPS / 77_000_000_000.0) / (2.0 * dims[1] * args.t_chirp), 3),
+        }
+        t0 = time.perf_counter()
+        res = process_range_doppler_cfar_4d(meta, cfar_mult=args.cfar_mult)
+        dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        out = {
+            "command": "analyze",
+            "input_file": str(args.input),
+            "input_sha256": sha256_file(args.input),
+            "cube_shape": list(dims),
+            "processing_time_ms": dt_ms,
+            "num_detections": len(res["detections"]),
+            "detections": res["detections"],
+        }
+        if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
             args.json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")
-print(json.dumps(out, indent=2))
-return 0
-if args.cmd == "benchmark":
+        print(json.dumps(out, indent=2))
+        return 0
+
+    if args.cmd == "benchmark":
         snrs = [float(x.strip()) for x in args.snrs.split(",") if x.strip()]
-rows = []
-for s in snrs:
+        rows = []
+        for s in snrs:
             meta = synthesize_fmcw_mimo_cube(snr_db=s)
             t0 = time.perf_counter()
             res = process_range_doppler_cfar_4d(meta)
@@ -132,7 +133,9 @@ for s in snrs:
             })
         print(json.dumps({"command": "benchmark", "results": rows}, indent=2))
         return 0
-ap.print_help()
-return 0
-if name == "main":
-raise SystemExit(main())
+
+    ap.print_heln()
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
