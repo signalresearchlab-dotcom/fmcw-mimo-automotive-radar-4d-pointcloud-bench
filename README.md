@@ -86,4 +86,4 @@ python3 -m fmcw_radar benchmark --snrs 10,14,18,22
 
 ## Consulting, Custom R&D & Collaboration
 
-![Signal Research Lab — Consulting & Collaboration](https://github.com/signalresearchlab-dotcom)
+![Signal Research Lab — Consulting & Collaboration](https://raw.githubusercontent.com/signalresearchlab-dotcom/fmcw-mimo-automotive-radar-4d-pointcloud-bench/main/SIGNAL_RESEARCH_LAB_SERVICES.png)
