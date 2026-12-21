@@ -81,9 +81,9 @@ python3 -m fmcw_radar benchmark --snrs 10,14,18,22
 ## Author & License
 
 - **Author:** Shahnawaz Khurram — Principal RF & DSP Engineer
-- **Organization:** [Signal Research Lab](https://github.io)
+- **Organization:** [Signal Research Lab](https://github.com/signalresearchlab-dotcom)
 - **License:** MIT License (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
 
 ## Consulting, Custom R&D & Collaboration
 
-![Signal Research Lab — Consulting & Collaboration](SIGNAL_RESEARCH_LAB_SERVICES.png)
+![Signal Research Lab — Consulting & Collaboration](https://github.com/signalresearchlab-dotcom)
